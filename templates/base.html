@@ -1,0 +1,6 @@
+{% load static %}
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}FORÇA — Loja Fitness{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head>
+<body><header class="top"><a class="brand" href="/">FORÇA<span>.</span></a><nav><a href="/">Loja</a><a href="/carrinho/">Carrinho</a></nav></header>
+<main>{% if messages %}<div class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer>FORÇA Fitness · Roupas e equipamentos para sua rotina.</footer></body></html>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">VISTA SEU OBJETIVO</p><h1>Treine forte.<br><em>Vá além.</em></h1><p>Roupas e equipamentos para acompanhar sua evolução.</p><a class="btn" href="#produtos">Explorar produtos</a></div><div class="hero-art">🏋️</div></section>
+<section id="produtos"><div class="section-head"><div><p class="eyebrow">SELEÇÃO DA LOJA</p><h2>Produtos em destaque</h2></div><span>{{ products|length }} produtos</span></div>
+<div class="grid">{% for p in products %}<article class="product"><a href="{% url 'product_detail' p.slug %}"><div class="product-art">{{ p.emoji }}</div><p class="category">{{ p.category }}</p><h3>{{ p.name }}</h3><p class="price">R$ {{ p.price|floatformat:2 }}</p></a><form method="post" action="{% url 'add_to_cart' p.slug %}">{% csrf_token %}<button class="btn small">Adicionar ao carrinho</button></form></article>{% endfor %}</div></section>
+{% endblock %}
